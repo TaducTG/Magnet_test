@@ -1,0 +1,42 @@
+/[Aa]ssetstoretools*
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+
+# Các thư mục lưu trữ dữ liệu tạm thời của Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[MemoryCaptures]/
+
+# Các file do Visual Studio / JetBrains Rider tạo ra
+.vs/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+*.VC.db
+
+# Các file hệ thống
+.DS_Store
+Thumbs.db
+
+# Các file build sản phẩm
+*.apk
+*.unitypackage
+*.app
+
+# Crash reports
+sysinfo.txt
+
+# Tài liệu hướng dẫn sử dụng Asset Store (tùy chọn)
+/[Aa]ssets/AssetStoreTools*
