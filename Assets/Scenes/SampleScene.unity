@@ -152,16 +152,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c12d9d138c52b8548ad858123df60f24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MagnetEntity
-  upKey: 273
-  downKey: 274
   leftKey: 276
   rightKey: 275
+  jumpKey: 273
   moveSpeed: 8
+  jumpForce: 7
   opponent: {fileID: 1178905509}
-  pullKey: 256
+  pullKey: 257
   pushKey: 258
-  magnetStrength: 100
-  maxRange: 15
+  magnetMaxSpeed: 12
+  maxRange: 5
+  safeDistance: 1.2
+  isGrounded: 0
+  groundCheckDistance: 0.6
 --- !u!54 &58884859
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -276,11 +279,43 @@ Transform:
   m_GameObject: {fileID: 58884857}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.87, y: 1.03, z: -4.12}
+  m_LocalPosition: {x: -4, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 828616980}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &168490079
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 168490080}
+  m_Layer: 0
+  m_Name: CameraPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &168490080
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168490079}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1178905514}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &330585543
 GameObject:
@@ -294,6 +329,7 @@ GameObject:
   - component: {fileID: 330585545}
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
+  - component: {fileID: 330585548}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -419,6 +455,27 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &330585548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 190bf87f7e83e3e4a86d3c859ed9136f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraManager
+  player1: {fileID: 1178905514}
+  player2: {fileID: 58884863}
+  camPointP1: {fileID: 168490080}
+  camPointP2: {fileID: 828616980}
+  smoothTime: 0.3
+  zoomSpeed: 0.2
+  minDistance: 5
+  maxDistance: 15
+  zoomLimiter: 0.8
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -546,6 +603,37 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &828616979
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 828616980}
+  m_Layer: 0
+  m_Name: CameraPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &828616980
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 828616979}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 58884863}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -628,16 +716,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c12d9d138c52b8548ad858123df60f24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MagnetEntity
-  upKey: 119
-  downKey: 115
   leftKey: 97
   rightKey: 100
+  jumpKey: 119
   moveSpeed: 8
+  jumpForce: 7
   opponent: {fileID: 58884858}
   pullKey: 106
   pushKey: 107
-  magnetStrength: 100
-  maxRange: 15
+  magnetMaxSpeed: 12
+  maxRange: 5
+  safeDistance: 1.2
+  isGrounded: 0
+  groundCheckDistance: 0.6
 --- !u!54 &1178905510
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -752,10 +843,11 @@ Transform:
   m_GameObject: {fileID: 1178905508}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.15, y: 1.52, z: -2.96}
+  m_LocalPosition: {x: 4, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 168490080}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1606915846
@@ -865,8 +957,8 @@ Transform:
   m_GameObject: {fileID: 1606915846}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.1836, y: -0, z: -0.1724}
-  m_LocalScale: {x: 1.6429968, y: 1, z: 1.7576898}
+  m_LocalPosition: {x: -0.021, y: -0, z: -0.1724}
+  m_LocalScale: {x: 8.806534, y: 1, z: 1.7576898}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
